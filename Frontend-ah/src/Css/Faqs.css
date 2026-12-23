@@ -1,0 +1,217 @@
+/* --- CENTRAL FAQS CANVAS PAGE BASE --- */
+.faqs-page-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  font-family: Arial, sans-serif;
+  padding-top: 80px; /* Syncs spacing safely below fixed header navigation */
+}
+
+/* Adjust layout alignment spacing if top navigation scales white capsule on scroll */
+.header.scrolled + .faqs-page-container {
+  padding-top: 100px;
+}
+
+/* --- RED HERO HEADER BANNER STRIP --- */
+.faqs-hero-banner {
+  width: 100%;
+  background-color: #ff2d20; /* Vibrant matching brand header red color */
+  padding: 35px 0 45px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.faqs-hero-content {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Breadcrumb Typography links */
+.breadcrumb-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.breadcrumb-link {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.breadcrumb-link:hover {
+  color: #ffffff;
+}
+
+.breadcrumb-separator {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.breadcrumb-current {
+  color: #ffffff;
+}
+
+/* Main Display Title Heading text banner */
+.faqs-main-heading {
+  font-size: 42px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  padding: 0;
+  letter-spacing: -0.5px;
+}
+
+/* --- ACCORDION LAYOUT CONTENT WORKSPACE --- */
+.faqs-accordion-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 60px 0 80px 0;
+}
+
+.faqs-accordion-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* Fixed stack gap separating question banners */
+}
+
+/* Individual Accordion Structural Node */
+.faq-accordion-item {
+  width: 100%;
+  background-color: #000000; /* Crisp pitch-black rows from screenshot blueprint */
+  border-radius: 4px;
+  overflow: hidden;
+  transition: background-color 0.3s ease;
+}
+
+/* Clickable Interactive Row Header block */
+.faq-item-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Arrow Toggle Icon micro animation controller */
+.faq-toggle-arrow-icon {
+  color: #ffffff;
+  font-size: 10px;
+  flex-shrink: 0;
+  transform: rotate(0deg);
+  transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), color 0.3s ease;
+}
+
+/* Rotates triangle indicator arrow cleanly downward when open */
+.faq-open .faq-toggle-arrow-icon {
+  transform: rotate(90deg);
+  color: #ff2d20; /* Highlights red on expanded modules */
+}
+
+.faq-question-text {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 1.4;
+  transition: color 0.2s ease;
+}
+
+.faq-item-header:hover .faq-question-text {
+  color: #ff2d20; /* Brand red interactive rollover glow */
+}
+
+/* --- DYNAMIC SLIDING PANEL TRANSITIONS --- */
+.faq-item-answer-panel {
+  max-height: 0; /* Keeps item collapsed by default safely */
+  overflow: hidden;
+  background-color: #fcfafa; /* Slightly softer charcoal inner tone for reading readability */
+  transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Expands panel bounds dynamically when state flags element active */
+.faq-open .faq-item-answer-panel {
+  max-height: 300px; /* Arbitrary high threshold bound safely containing dynamic text bodies */
+}
+
+.faq-answer-inner-content {
+  padding: 20px;
+  border-top: 1px solid #f5f0f0;
+}
+
+.faq-answer-inner-content p {
+  color: #0a0a0a; /* Readable silver text profile layout rules */
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* --- FULLY RESPONSIVE MEDIA QUERIES --- */
+
+/* Tablets / Medium Screen Configurations (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .faqs-hero-content, .faqs-accordion-wrapper {
+    padding: 0 24px;
+  }
+
+  .faqs-main-heading {
+    font-size: 36px;
+  }
+}
+
+/* Handheld Smartphones / Mobile Viewports (max-width: 768px) */
+@media (max-width: 768px) {
+  .faqs-page-container {
+    padding-top: 70px;
+  }
+
+  .faqs-hero-banner {
+    padding: 25px 0 30px 0;
+  }
+
+  .faqs-hero-content, .faqs-accordion-wrapper {
+    padding: 0 15px;
+  }
+
+  .faqs-main-heading {
+    font-size: 28px;
+  }
+
+  .faqs-accordion-section {
+    padding: 40px 0 60px 0;
+  }
+
+  .faq-item-header {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .faq-question-text {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .faq-answer-inner-content {
+    padding: 16px;
+  }
+
+  .faq-answer-inner-content p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}

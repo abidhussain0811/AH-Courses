@@ -1,0 +1,395 @@
+/* --- GLOBAL RESETS --- */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* --- HEADER WRAPPER (FIXED) --- */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Base Container */
+.container {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 40px;
+  transition: all 0.4s ease;
+}
+
+/* --- TOP BAR STYLE --- */
+.top-bar {
+  background: white;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  width: 100%;
+}
+
+.top-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.top-content p {
+  font-weight: 500;
+  color: #555;
+}
+
+/* --- NAVBAR STYLE (DEFAULT BLACK) --- */
+.navbar {
+  background: #000;
+  color: white;
+  width: 100%;
+  position: relative; /* Anchor point for mobile layout targets */
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  transition: all 0.4s ease;
+}
+
+/* Logo */
+.logo h2 {
+  color: white;
+  font-size: 35px;
+  letter-spacing: 1px;
+  line-height: 1.2;
+  transition: color 0.4s ease;
+  margin-left: 125px;
+}
+
+.logo span {
+  display: block;
+  font-size: 15px;
+  color: orange;
+  letter-spacing: 3px;
+  margin-top: 2px;
+}
+
+/* --- INTERMEDIATE WRAPPER FOR DESKTOP ALIGNMENT --- */
+.nav-menu-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+/* Menu Links Workspace */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links li {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Default Anchor Tag properties inside Navbar */
+.nav-links li a {
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+  color: #ffffff; 
+  transition: color 0.3s ease;
+}
+
+/* Hover Effect targets anchor directly */
+.nav-links li a:hover {
+  color: orange;
+}
+
+/* Active Link Styles */
+.nav-links li a.active {
+  color: #ff3b30 !important; 
+}
+
+/* Active Indicator Line generated relative to the anchor node */
+.nav-links li a.active::before {
+  content: "";
+  position: absolute;
+  top: -20px; 
+  left: 50%;
+  transform: translateX(-50%);
+  width: 25px;
+  height: 4px;
+  background: #ff3b30;
+  border-radius: 2px;
+}
+
+/* --- SEARCH BAR WRAPPER STYLE --- */
+.nav-search-form {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 4px 14px;
+  transition: all 0.3s ease;
+}
+
+.nav-search-form:focus-within {
+  border-color: #ff3b30;
+  box-shadow: 0 0 10px rgba(255, 59, 48, 0.2);
+}
+
+.nav-search-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 13px;
+  width: 150px; 
+  transition: width 0.3s ease;
+}
+
+.nav-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.nav-search-input:focus {
+  width: 180px;
+}
+
+.nav-search-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 13px;
+  transition: color 0.2s;
+}
+
+.nav-search-btn:hover {
+  color: #ff3b30 !important;
+}
+
+/* --- Hamburger Icon --- */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+/* --- ⚡ SCROLL EFFECT (WHITE CAPSULE) ⚡ --- */
+.header.scrolled {
+  padding: 15px 4%; 
+}
+
+.header.scrolled .navbar {
+  background: #ffffff; 
+  color: #1a1a1a;
+  border-radius: 50px; 
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.15); 
+}
+
+.header.scrolled .nav-content {
+  height: 70px; 
+}
+
+.header.scrolled .container {
+  padding: 0 35px; 
+}
+
+/* Scrolled Logo Colors */
+.header.scrolled .logo h2 {
+  color: #1a1a1a; 
+}
+
+/* Scrolled Menu Colors */
+.header.scrolled .nav-links li a {
+  color: #656d78; 
+}
+
+.header.scrolled .nav-links li a:hover {
+  color: #ff3b30;
+}
+
+.header.scrolled .nav-links li a.active {
+  color: #ff3b30 !important;
+}
+
+.header.scrolled .nav-links li a.active::before {
+  top: -15px; 
+}
+
+.header.scrolled .hamburger span {
+  background: #1a1a1a;
+}
+
+/* Change search box colors seamlessly when header scrolls white */
+.header.scrolled .nav-search-form {
+  background: #f1f3f5;
+  border-color: #e2e8f0;
+}
+
+.header.scrolled .nav-search-input {
+  color: #1a1a1a;
+}
+
+.header.scrolled .nav-search-input::placeholder {
+  color: #a0aec0;
+}
+
+.header.scrolled .nav-search-btn {
+  color: #656d78;
+}
+
+/* --- RESPONSIVE DESIGN (FOR MOBILE & TABLETS) --- */
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .logo h2 {
+    margin-left: 0px; /* Aligns brand to left side on responsive headers */
+    font-size: 26px;
+  }
+
+  .hamburger {
+    display: flex;
+    z-index: 110;
+  }
+
+  /* Full Dropdown Panel Container Logic */
+  .nav-menu-wrapper {
+    position: absolute;
+    top: 100%; /* Spawns cleanly beneath native navbar row baseline */
+    left: 0;
+    width: 100%;
+    background: #000000;
+    flex-direction: column; /* Organizes layout tree link modules vertically */
+    align-items: center;
+    gap: 25px;
+    padding: 30px 20px;
+    display: none;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-menu-wrapper.active {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+    
+  }
+
+  .nav-links li a {
+    color: #ffffff;
+    font-size: 12px;
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 6px 0;
+  }
+
+  .nav-links li a.active::before {
+    display: none; /* Silences desktop horizontal underscore block overlays */
+  }
+
+  /* Mobile Search Form Adjustment */
+  .nav-search-form {
+    width: 85%; 
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .nav-search-input {
+    width: 100%;
+    font-size: 14px;
+  }
+  
+  .nav-search-input:focus {
+    width: 100%;
+  }
+
+  /* Scrolled Mobile Adjustment (White Capsule Dropdown Mode) */
+  .header.scrolled {
+    padding: 10px 15px;
+  }
+
+  .header.scrolled .nav-menu-wrapper {
+    top: calc(100% + 10px); 
+    background: #ffffff;
+    box-shadow: 0px 15px 30px rgba(0,0,0,0.12);
+    border-radius: 20px;
+    width: 94%;
+    left: 3%; 
+    border: 1px solid #e2e8f0;
+    padding: 25px 20px;
+  }
+
+  .header.scrolled .nav-menu-wrapper .nav-links li a {
+    color: #1a1a1a;
+  }
+
+  .header.scrolled .nav-search-form {
+    background: #f1f3f5;
+    border-color: #cbd5e0;
+  }
+}
+
+/* --- TOP BAR AUTH LOGIC LINK STYLING --- */
+.top-nav-auth-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.auth-clickable-text {
+  color: #131010; 
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.auth-clickable-text:hover {
+  color: #ecc94b; 
+}
+
+.auth-divider {
+  color: #555555;
+  font-size: 13px;
+}
+
+
+

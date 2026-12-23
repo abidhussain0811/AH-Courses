@@ -1,0 +1,313 @@
+/* --- CENTRAL LAYOUT CONTAINER BASE --- */
+.contact-page-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  font-family: Arial, sans-serif;
+  padding-top: 80px; /* Secure header layer spacing baseline */
+}
+
+.header.scrolled + .contact-page-container {
+  padding-top: 100px;
+}
+
+/* --- RED HERO HEADER BANNER BLOCK --- */
+.contact-hero-banner {
+  width: 100%;
+  background-color: #ff2d20; /* Vibrant reference screenshot primary red */
+  padding: 35px 0 45px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.contact-hero-content {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Breadcrumbs Link Formats */
+.breadcrumb-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.breadcrumb-link {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.breadcrumb-link:hover { color: #ffffff; }
+.breadcrumb-separator { color: rgba(255, 255, 255, 0.5); }
+.breadcrumb-current { color: #ffffff; }
+
+.contact-main-heading {
+  font-size: 42px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  padding: 0;
+  letter-spacing: -0.5px;
+}
+
+/* --- CORE MAIN WORKSPACE STACKS --- */
+.contact-body-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 60px 0 90px 0;
+}
+
+.contact-body-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 40px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 60px; /* Gap separating form panel from details content block */
+}
+
+/* --- LEFT SIDE: THE MESSAGE FORM BOX CARD --- */
+.contact-form-card {
+  flex: 1.3;
+  background: #ffffff;
+  border: 1px solid #e2e8f0; /* Crisp soft grey containment line border */
+  border-radius: 4px;
+  padding: 40px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+  opacity: 0;
+  transform: translateY(15px);
+  animation: contactRevealIn 0.5s ease-out forwards;
+}
+
+.card-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0 0 30px 0;
+  letter-spacing: -0.3px;
+}
+
+.contact-core-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row-grid {
+  display: grid;
+  width: 100%;
+  gap: 20px;
+}
+
+.form-row-grid.twin-columns {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.form-input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-input-group label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 8px;
+}
+
+.req-star {
+  color: #ff2d20;
+}
+
+.form-input-group input, .form-input-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e0;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #2d3748;
+  outline: none;
+  background-color: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.form-input-group input:focus, .form-input-group textarea:focus {
+  border-color: #ff2d20;
+  box-shadow: 0 0 0 3px rgba(255, 45, 32, 0.1);
+}
+
+/* Sub-labels styling ("First", "Last") under inputs */
+.input-sublabel {
+  font-size: 11px;
+  color: #718096;
+  margin-top: 5px;
+}
+
+/* Primary Form Submit Action Button */
+.contact-submit-btn {
+  align-self: flex-start;
+  background-color: #ff2d20;
+  color: #ffffff;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 10px;
+}
+
+.contact-submit-btn:hover { background-color: #e02419; }
+.contact-submit-btn:disabled { background-color: #cbd5e0; cursor: not-allowed; }
+
+/* --- RIGHT SIDE: DETAILS SIDEBAR LAYOUT --- */
+.contact-details-sidebar {
+  flex: 0.9;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding-top: 10px;
+  opacity: 0;
+  transform: translateY(15px);
+  animation: contactRevealIn 0.5s ease-out 0.15s forwards;
+}
+
+.details-main-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0 0 5px 0;
+  letter-spacing: -0.3px;
+}
+
+.info-detail-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Badge labels matching exactly the size configurations of layout snippet */
+.info-badge-label {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.3px;
+}
+
+.info-badge-label.color-red { color: #ff2d20; }
+.info-badge-label.color-blue { color: #3182ce; }
+
+.info-main-text {
+  font-size: 18px;
+  font-weight: 500;
+  color: #4a5568;
+  margin: 0;
+}
+
+.info-main-text.address-line-style {
+  font-size: 15px;
+  color: #718096;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+/* --- SOCIAL CIRCLE NETWORK ICON WRAPPERS --- */
+.social-icons-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.social-circle-anchor {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 14px;
+  text-decoration: none;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.social-circle-anchor:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.bg-fb { background-color: #3b5998; }
+.bg-insta { background-color: #c13584; }
+.bg-link { background-color: #0077b5; }
+
+/* Status alert banner layout logic */
+.form-alert-strip {
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.form-alert-strip.success { background-color: #c6f6d5; color: #22543d; border: 1px solid #9ae6b4; }
+.form-alert-strip.error { background-color: #fed7d7; color: #742a2a; border: 1px solid #feb2b2; }
+
+@keyframes contactRevealIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- FULLY RESPONSIVE MEDIA BREAKPOINTS --- */
+
+/* Tablets / Medium screen formats (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .contact-hero-content, .contact-body-wrapper { padding: 0 24px; }
+  .contact-body-wrapper { gap: 40px; }
+  .info-main-text { font-size: 16px; }
+}
+
+/* Smart Handheld Mobile Phones (max-width: 768px) */
+@media (max-width: 768px) {
+  .contact-page-container { padding-top: 70px; }
+  .contact-hero-banner { padding: 25px 0 30px 0; }
+  .contact-hero-content, .contact-body-wrapper { padding: 0 20px; }
+  .contact-main-heading { font-size: 30px; }
+  
+  /* Stacks layout panels vertically inside a single column */
+  .contact-body-wrapper {
+    flex-direction: column;
+    gap: 50px;
+  }
+
+  .contact-form-card {
+    width: 100%;
+    padding: 30px 20px;
+  }
+
+  .form-row-grid.twin-columns {
+    grid-template-columns: 1fr; /* Form row inputs break to individual rows */
+    gap: 20px;
+  }
+
+  /* Hides structural empty labels on phone layouts to keep alignment tight */
+  .label-spacer-adjust .desktop-hidden-label {
+    display: none;
+  }
+
+  .contact-details-sidebar {
+    width: 100%;
+    padding-left: 5px;
+  }
+}

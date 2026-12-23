@@ -1,0 +1,190 @@
+/* --- CORE CONTAINER WORKSPACE BASE --- */
+.dashboard-analytics-viewport {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  animation: adminDashboardFadeIn 0.5s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+@keyframes adminDashboardFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- THE 8 ANALYTICS TILES GRID SYSTEM MATRIX --- */
+.analytics-cards-grid-matrix {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* Generates 4 clean columns on desktop */
+  gap: 20px;
+  width: 100%;
+}
+
+.dashboard-metric-card {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 22px;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.dashboard-metric-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Clean Colored Left-Border Accent Colors */
+.dashboard-metric-card.accent-red { border-left: 4px solid #f56565; }
+.dashboard-metric-card.accent-orange { border-left: 4px solid #ed8936; }
+.dashboard-metric-card.accent-yellow { border-left: 4px solid #ecc94b; }
+.dashboard-metric-card.accent-cyan { border-left: 4px solid #4fd1c5; }
+.dashboard-metric-card.accent-blue { border-left: 4px solid #4299e1; }
+.dashboard-metric-card.accent-purple { border-left: 4px solid #9f7aea; }
+.dashboard-metric-card.accent-pink { border-left: 4px solid #ed64a6; }
+.dashboard-metric-card.accent-green { border-left: 4px solid #48bb78; }
+
+.card-payload-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.metric-data-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+}
+
+.metric-headline {
+  font-size: 28px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+.metric-subtext {
+  font-size: 12px;
+  color: #a0aec0;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Icon Spheres base with matching muted glass glow backplates */
+.metric-icon-sphere {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.bg-red-dim { background: rgba(245, 101, 101, 0.1); color: #f56565; }
+.bg-orange-dim { background: rgba(237, 137, 54, 0.1); color: #ed8936; }
+.bg-yellow-dim { background: rgba(236, 201, 75, 0.1); color: #ecc94b; }
+.bg-cyan-dim { background: rgba(79, 209, 197, 0.1); color: #4fd1c5; }
+.bg-blue-dim { background: rgba(66, 153, 225, 0.1); color: #4299e1; }
+.bg-purple-dim { background: rgba(159, 122, 234, 0.1); color: #9f7aea; }
+.bg-pink-dim { background: rgba(237, 100, 166, 0.1); color: #ed64a6; }
+.bg-green-dim { background: rgba(72, 187, 120, 0.1); color: #48bb78; }
+
+/* --- CHARTS VISUALIZATIONS SECTION ROW --- */
+.dashboard-charts-layout-container {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+  width: 100%;
+}
+
+.analytics-visualization-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-header-metadata {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.chart-header-icon {
+  font-size: 22px;
+  color: #ff2d20;
+  margin-top: 2px;
+}
+
+.chart-header-metadata h4 { font-size: 18px; font-weight: 700; color: #ffffff; margin: 0 0 4px 0; }
+.chart-header-metadata p { color: #718096; font-size: 13px; margin: 0; }
+
+.chart-embed-workspace-frame {
+  width: 100%;
+  min-height: 340px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* System diagnostics monitor cards list stack definitions */
+.system-status-list-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.status-row-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+}
+
+.status-label-text {
+  font-size: 14px;
+  color: #a0aec0;
+  font-weight: 600;
+}
+
+.status-value-pill {
+  font-size: 11px;
+  font-weight: bold;
+  padding: 4px 12px;
+  border-radius: 4px;
+}
+
+.status-value-pill.green-pill { background: rgba(72, 187, 120, 0.12); color: #48bb78; }
+.status-value-pill.blue-pill { background: rgba(66, 153, 225, 0.12); color: #4299e1; }
+
+/* --- FULLY RESPONSIVE BREAKPOINT INTERFACES --- */
+@media (max-width: 1200px) {
+  .analytics-cards-grid-matrix { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .dashboard-charts-layout-container { grid-template-columns: 1fr; gap: 20px; }
+}
+
+@media (max-width: 550px) {
+  .analytics-cards-grid-matrix { grid-template-columns: 1fr; gap: 14px; }
+  .metric-headline { font-size: 26px; }
+  .analytics-visualization-card { padding: 20px; }
+}

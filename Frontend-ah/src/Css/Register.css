@@ -1,0 +1,341 @@
+/* --- CENTRAL REGISTRATION PAGE BACKDROP CANVAS --- */
+.register-viewport-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  position: relative;
+  background: radial-gradient(circle at 10% 20%, rgb(43, 21, 33) 0%, rgb(11, 14, 24) 90%);
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* --- ANIMATED DECORATIVE FLOATING GRADIENT BACKGROUND BLURS --- */
+.bg-blur-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.15;
+  z-index: 1;
+  animation: floatBackgroundGlows 8s ease-in-out infinite alternate;
+}
+
+.circle-red {
+  width: 400px;
+  height: 400px;
+  background-color: #ff2d20;
+  top: -10%, right: 10%;
+}
+
+.circle-yellow {
+  width: 350px;
+  height: 350px;
+  background-color: #ecc94b;
+  bottom: -5%;
+  left: 5%;
+  animation-delay: 2s;
+}
+
+@keyframes floatBackgroundGlows {
+  0% { transform: translateY(0px) scale(1); }
+  100% { transform: translateY(30px) scale(1.1); }
+}
+
+/* --- THE MAIN GLASSMORPHISM CARD WORKSPACE --- */
+.register-glass-card {
+  width: 100%;
+  max-width: 520px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  z-index: 5;
+  position: relative;
+  transform: translateY(20px);
+  opacity: 0;
+  animation: cardRevealFadeSlideIn 0.6s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+}
+
+@keyframes cardRevealFadeSlideIn {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Back Home Micro Navigation Styling */
+.back-home-trigger-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 25px;
+  transition: color 0.2s ease;
+}
+
+.back-home-trigger-btn:hover {
+  color: #ff2d20;
+}
+
+/* --- HEADER AND LABELS --- */
+.register-header-meta {
+  margin-bottom: 30px;
+}
+
+.register-header-meta h2 {
+  font-size: 34px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.5px;
+}
+
+.highlight-red {
+  color: #ff2d20;
+}
+
+.register-header-meta p {
+  color: #a0aec0;
+  font-size: 15px;
+  margin: 0;
+}
+
+/* --- CORE INPUT BLOCK IMPLEMENTATION --- */
+.register-core-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.input-group-field-box {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.input-group-field-box label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #a0aec0;
+  margin-bottom: 8px;
+  transition: color 0.2s ease;
+}
+
+.input-group-field-box:focus-within label {
+  color: #ff2d20;
+}
+
+.input-control-icon-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.input-prefix-icon {
+  position: absolute;
+  left: 16px;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 16px;
+  transition: color 0.2s ease;
+}
+
+.input-group-field-box:focus-within .input-prefix-icon {
+  color: #ff2d20;
+}
+
+.input-control-icon-wrapper input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 15px 16px 15px 48px;
+  font-size: 15px;
+  color: #ffffff;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input-control-icon-wrapper input::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.input-control-icon-wrapper input:focus {
+  border-color: #ff2d20;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 0 15px rgba(255, 45, 32, 0.2);
+}
+
+/* Password Eye Overlay Control Toggle button */
+.password-toggle-suffix-trigger {
+  position: absolute;
+  right: 16px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.password-toggle-suffix-trigger:hover {
+  color: #ffffff;
+}
+
+/* --- THE CUSTOM CHECKBOX STRUCT NODE --- */
+.terms-checkbox-layout {
+  margin-top: 4px;
+}
+
+.checkbox-container-custom {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  gap: 12px;
+}
+
+.checkbox-container-custom input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark-node {
+  width: 20px;
+  height: 20px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.checkbox-container-custom:hover input ~ .checkmark-node {
+  border-color: #ff2d20;
+}
+
+.checkbox-container-custom input:checked ~ .checkmark-node {
+  background-color: #ff2d20;
+  border-color: #ff2d20;
+}
+
+.checkmark-node:after {
+  content: "";
+  display: none;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-bottom: 2px;
+}
+
+.checkbox-container-custom input:checked ~ .checkmark-node:after {
+  display: block;
+}
+
+.terms-label-text {
+  font-size: 14px;
+  color: #a0aec0;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.terms-label-text span {
+  color: #ff2d20;
+  font-weight: 600;
+}
+
+/* --- CORE PRIMARY BUTTON ACTION ELEMENT --- */
+.submit-register-form-btn {
+  width: 100%;
+  background: #ff2d20;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  margin-top: 10px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.submit-register-form-btn:hover {
+  background: #e02419;
+}
+
+.submit-register-form-btn:active {
+  transform: scale(0.98);
+}
+
+/* --- ERROR STRIPS --- */
+.register-error-banner-alert {
+  background: rgba(245, 101, 101, 0.1);
+  border: 1px solid rgba(245, 101, 101, 0.3);
+  color: #f56565;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* --- FOOTER REDIRECT METRICS BLOCK --- */
+.register-footer-alternate-redirect {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.register-footer-alternate-redirect p {
+  font-size: 14px;
+  color: #a0aec0;
+  margin: 0;
+}
+
+.register-footer-alternate-redirect span {
+  color: #ff2d20;
+  font-weight: 700;
+  cursor: pointer;
+  transition: text-decoration 0.2s;
+  margin-left: 4px;
+}
+
+.register-footer-alternate-redirect span:hover {
+  text-decoration: underline;
+}
+
+/* --- USER MOBILE DEVICE OPTIMIZATIONS --- */
+@media (max-width: 480px) {
+  .register-glass-card {
+    padding: 30px 20px;
+    border-radius: 20px;
+  }
+
+  .register-header-meta h2 {
+    font-size: 28px;
+  }
+}

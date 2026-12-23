@@ -1,0 +1,214 @@
+/* --- FOOTER BACKGROUND CANVAS --- */
+.footer-section {
+  width: 100%;
+  background-color: #000000; /* Rich solid pitch black matching reference layout */
+  padding: 60px 40px 40px 40px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  border-top: 1px solid #1a1a1a;
+  
+  /* --- FIXED TO BOTTOM CONTROL --- */
+  margin-top: auto; /* Automatically pushes footer down if previous elements are short */
+  flex-shrink: 0;   /* Prevents the footer structure from squeezing */
+}
+
+.footer-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+/* --- FOOTER LINKS TYPOGRAPHY BLOCK --- */
+.footer-links-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+  gap: 15px 35px; /* Horizontal and vertical wrapping space */
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links-grid li {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: color 0.2s ease;
+}
+
+.footer-links-grid li:hover {
+  color: #e53e3e; /* Accent red hover feedback */
+}
+
+/* --- IDENTITY BRAND LOGO SECTION --- */
+.footer-brand-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.footer-logo-graphic {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: logoSubtlePulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes logoSubtlePulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(1.03); opacity: 1; }
+}
+
+.footer-main-logo {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.footer-sub-logo-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+  width: 100%;
+}
+
+.logo-accent-line {
+  width: 25px;
+  height: 1px;
+  background-color: #ffffff;
+  opacity: 0.6;
+}
+
+.logo-subtitle-text {
+  color: #e53e3e; /* Vibrant brand orange/red text */
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+/* --- COPYRIGHT SUMMARY STRIP --- */
+.footer-copyright-text {
+  color: #555555; /* Neutral dark graphite grey text */
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  margin-top: 15px;
+}
+
+/* --- BACK TO TOP ACTIVE INTERACTIVE COMPONENT --- */
+.scroll-to-top-btn {
+  position: absolute;
+  right: 40px;
+  bottom: 40px;
+  width: 44px;
+  height: 54px;
+  background-color: #1a1a1a; /* Dark sleek utility button backdrop wrapper */
+  border: 1px solid #2d2d2d;
+  border-radius: 4px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+  z-index: 10;
+}
+
+.top-arrow-icon {
+  font-size: 12px;
+  color: #8a8a8a;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.top-btn-label {
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  color: #8a8a8a;
+  transition: color 0.3s ease;
+}
+
+/* Interactive hover feedback transformations */
+.scroll-to-top-btn:hover {
+  background-color: #e53e3e;
+  border-color: #e53e3e;
+  box-shadow: 0 10px 20px rgba(229, 62, 62, 0.2);
+}
+
+.scroll-to-top-btn:hover .top-arrow-icon,
+.scroll-to-top-btn:hover .top-btn-label {
+  color: #ffffff;
+}
+
+.scroll-to-top-btn:hover .top-arrow-icon {
+  transform: translateY(-2px); /* Bounces upward dynamically on focus */
+}
+
+/* --- FULLY RESPONSIVE MEDIA QUERIES --- */
+
+/* Tablets / Medium Viewports (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .footer-links-grid {
+    gap: 15px 25px;
+    max-width: 80%;
+  }
+}
+
+/* Handheld Mobile Screens / Small Viewports (max-width: 768px) */
+@media (max-width: 768px) {
+  .footer-section {
+    padding: 50px 20px 100px 20px; /* Expands bottom layout padding for safety */
+  }
+
+  .footer-wrapper {
+    gap: 35px;
+  }
+
+  .footer-links-grid {
+    flex-direction: column; /* Stacks links beautifully into single column tree on compact views */
+    gap: 16px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .footer-links-grid li {
+    font-size: 14px;
+    width: 100%;
+    padding: 4px 0;
+  }
+
+  .footer-main-logo {
+    font-size: 28px;
+  }
+
+  /* Repository positioning translation shifts for utility items on mobile grid structures */
+  .scroll-to-top-btn {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 25px;
+  }
+  
+  .scroll-to-top-btn:hover {
+    transform: translateX(50%) translateY(-2px);
+  }
+}

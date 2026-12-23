@@ -1,0 +1,471 @@
+/* --- CENTRAL LAYOUT CONTAINER --- */
+.about-page-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  font-family: Arial, sans-serif;
+  /* Top padding prevents fixed nav content overlap */
+  padding-top: 80px; 
+}
+
+/* Adjust top padding smoothly if the header capsules down on scroll */
+.header.scrolled + .about-page-container {
+  padding-top: 100px;
+}
+
+/* --- RED HERO BANNER BLOCK --- */
+.about-hero-banner {
+  width: 100%;
+  background-color: #ff2d20; /* Exact vibrant red banner color from screenshot */
+  padding: 35px 0 45px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.about-hero-content {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* FIXED: Aligns text perfectly to the left edge */
+  justify-content: center;
+  gap: 8px; /* Perfect tight gap between link and heading */
+}
+
+/* Breadcrumbs Typography */
+.breadcrumb-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-align: left; /* Forces uniform left text align bound */
+}
+
+.breadcrumb-link {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.breadcrumb-link:hover {
+  color: #ffffff;
+}
+
+.breadcrumb-separator {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.breadcrumb-current {
+  color: #ffffff;
+}
+
+/* Main Display Title Header */
+.about-main-heading {
+  font-size: 42px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  padding: 0;
+  letter-spacing: -0.5px;
+  text-align: left; /* Fixed grid line positioning alignment */
+  opacity: 0;
+  transform: translateY(10px);
+  animation: aboutTextReveal 0.5s ease-out forwards;
+}
+
+/* --- CORE PAGE BODY CONTENT --- */
+.about-body-content {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 65px 0 80px 0;
+}
+
+.about-body-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  opacity: 0;
+  transform: translateY(15px);
+  animation: aboutTextReveal 0.6s ease-out 0.2s forwards; /* Staggered load effect */
+}
+
+/* Main Content Statement Subheading */
+.about-subheading-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ff2d20; /* Matching branding accent color highlights */
+  margin: 0;
+  line-height: 1.3;
+}
+
+/* Paragraph Flow Formats */
+.about-text-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about-desc-para {
+  font-size: 14px;
+  color: #555555; /* Soft dark neutral gray reading color */
+  line-height: 1.6;
+  margin: 0;
+  font-weight: 400;
+  text-align: justify;
+}
+
+/* --- ENTRANCE ANIMATION KEYFRAMES --- */
+@keyframes aboutTextReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- FULLY RESPONSIVE MEDIA QUERIES --- */
+
+/* Tablets / Medium Screens (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .about-hero-content, .about-body-wrapper {
+    padding: 0 24px;
+  }
+  
+  .about-main-heading {
+    font-size: 36px;
+  }
+
+  .about-subheading-title {
+    font-size: 22px;
+  }
+}
+
+/* Mobile Screens / Handheld Devices (max-width: 768px) */
+@media (max-width: 768px) {
+  .about-page-container {
+    padding-top: 70px; /* Aligns to smaller mobile nav sizes */
+  }
+
+  .about-hero-banner {
+    padding: 25px 0 30px 0;
+  }
+
+  .about-hero-content, .about-body-wrapper {
+    padding: 0 20px;
+  }
+
+  .about-main-heading {
+    font-size: 30px;
+  }
+
+  .about-body-content {
+    padding: 40px 0 60px 0;
+  }
+
+  .about-subheading-title {
+    font-size: 19px;
+    line-height: 1.4;
+    
+  }
+
+  .about-desc-para {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+/* --- MISSION & VISION WORKSPACE --- */
+.mission-vision-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px 80px 40px; /* Aligns with the layout grid padding */
+}
+
+/* 2 Column side-by-side grid for desktop */
+.mission-vision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  width: 100%;
+}
+
+/* Individual Card Blocks */
+.mv-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Rounded Border Graphic Frame */
+.mv-image-box {
+  width: 100%;
+  height: 280px; /* Fixed elegant scale matching the reference image */
+  overflow: hidden;
+  background-color: #f7fafc;
+  border-radius: 4px; /* Crisp tight corners matching screenshot */
+}
+
+.mv-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* Smooth micro zoom hover effect on image frame */
+.mv-card:hover .mv-img {
+  transform: scale(1.03);
+}
+
+/* Main Titles */
+.mv-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ff2d20; /* Exact matching brand red text color */
+  margin: 0;
+  letter-spacing: -0.2px;
+}
+
+/* Description Text Formats */
+.mv-text-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mv-text-content p {
+  font-size: 14px;
+  color: #555555; /* Smooth neutral reading gray */
+  line-height: 1.6;
+  margin: 0;
+  font-weight: 400;
+  text-align: justify;
+}
+
+
+/* --- FULLY RESPONSIVE BREAKPOINTS --- */
+
+/* Tablets / Medium Viewports (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .mission-vision-container {
+    padding: 0 24px 60px 24px;
+  }
+  
+  .mission-vision-grid {
+    gap: 30px;
+  }
+
+  .mv-image-box {
+    height: 220px;
+  }
+
+  .mv-title {
+    font-size: 21px;
+  }
+}
+
+/* Mobile Screens / Handheld Viewports (max-width: 768px) */
+@media (max-width: 768px) {
+  .mission-vision-container {
+    padding: 0 20px 50px 20px;
+  }
+
+  /* Automatically stacks the layout vertically into a single column structure */
+  .mission-vision-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .mv-image-box {
+    height: 200px;
+  }
+
+  .mv-title {
+    font-size: 19px;
+  }
+
+  .mv-text-content p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+/* --- GALLERY & STATS SECTION BASE --- */
+.about-stats-gallery-section {
+  width: 100%;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center;
+  padding: 20px 0 80px 0;
+}
+
+.stats-gallery-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 70px; /* Space between the image cards grid and the lower text row */
+}
+
+/* --- TOP 3-IMAGE GALLERY GRID --- */
+.about-images-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 side-by-side columns */
+  gap: 20px;
+  width: 100%;
+}
+
+.about-img-frame {
+  width: 100%;
+  height: 200px; /* Clean rectangular layout height */
+  overflow: hidden;
+  background-color: #f7fafc;
+}
+
+.about-img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.about-img-frame:hover img {
+  transform: scale(1.04); /* Micro interaction zoom on hover */
+}
+
+/* --- BOTTOM NUMBERS SHOWCASE ROW --- */
+.numbers-showcase-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 40px;
+}
+
+/* Left Heading Block */
+.numbers-sidebar-title {
+  flex: 1;
+  max-width: 320px;
+}
+
+.numbers-sidebar-title h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #555555; /* Neutral dark graphite gray text from layout snippet */
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* Right Metric Box Wrapper */
+.numbers-metrics-grid {
+  flex: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 uniform statistic blocks */
+  gap: 20px;
+  text-align: center;
+}
+
+.metric-node-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Big Display Numbers */
+.metric-large-number {
+  font-size: 46px;
+  font-weight: 800;
+  color: #555555; /* Matches layout snapshot style exactly */
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+/* Small Subtitle Label Beneath Numbers */
+.metric-label-text {
+  font-size: 13px;
+  font-weight: bold;
+  color: #ff2d20; /* Vibrant accent red matching brand system */
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+
+/* --- FULLY RESPONSIVE BREAKPOINTS --- */
+
+/* Tablets / Medium Screens (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .stats-gallery-wrapper {
+    padding: 0 24px;
+    gap: 50px;
+  }
+
+  .about-img-frame {
+    height: 160px;
+  }
+
+  .numbers-sidebar-title h2 {
+    font-size: 22px;
+  }
+
+  .metric-large-number {
+    font-size: 38px;
+  }
+
+  .metric-label-text {
+    font-size: 12px;
+  }
+}
+
+/* Handheld Mobile Screens (max-width: 768px) */
+@media (max-width: 768px) {
+  .stats-gallery-wrapper {
+    padding: 0 20px;
+    gap: 40px;
+  }
+
+  /* Stacks gallery down vertically */
+  .about-images-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .about-img-frame {
+    height: 190px;
+  }
+
+  /* Changes horizontal rows into single-axis vertical stacks */
+  .numbers-showcase-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 35px;
+  }
+
+  .numbers-sidebar-title {
+    max-width: 100%;
+  }
+
+  .numbers-sidebar-title h2 br {
+    display: none; /* Collapses breaks on mobile text layers */
+  }
+
+  /* Splits numbers block 3 columns dynamically into clean blocks on small devices */
+  .numbers-metrics-grid {
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .metric-large-number {
+    font-size: 42px;
+  }
+}
